@@ -66,3 +66,18 @@ button:focus-visible {
     background-color: #f9f9f9;
   }
 }
+
+/* ==================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: #1a1a1a; /* Gray */
+  color: #ffffff; /* Text alb */
+  font-family: Arial, sans-serif;
+  height: 100vh; /* Height */
+  overflow: hidden;
+}
