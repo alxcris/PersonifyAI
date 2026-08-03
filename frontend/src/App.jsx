@@ -1,14 +1,36 @@
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import './App.css'
 
+
+// We get the characters out of the database
+function initials(name) {
+  if (name == 0) {
+    return ' ' // Invisible Name
+  }
+  return name
+    .split(' ')
+    .map((w) => w[0])
+    .join('')
+    .slice(0, 2)
+    .toUpperCase() 
+}
+
 function App() {
+    const [characters, setCharacters] = useState([])
+
+  useEffect(() => {
+    fetch('http://localhost:8000/api/characters')
+      .then(r => r.json())
+      .then(setCharacters)
+      .catch(err => console.error('Failed to load characters:', err))
+  }, [])
+
   return (
     <div className="app_page">
       <div className="sidebar">
-        <div className="sidebar_header">
-          <h1 style={{color: '#ffffff', marginBottom: '20px'}}> PersonifyAI</h1>
+        <div className="header_history">
+          <h2> ~History~</h2>
         </div>
-
         <div className="sidebar_list">
           <p> Sasuke Uchiha</p>
           <p> Ayanokoji Kiyotaka</p>
@@ -20,17 +42,27 @@ function App() {
 
       <div className="main_area">
         <div className="header">
+
+          <div className="main_header">
+            <h1 className="main_logo"> PersonifyAI </h1>
+          </div>
+
           <div className="search_box">
             <input type="text" className="search_bar" placeholder="🔍 Search for a character..."></input>
           </div>
+
           <div className="user_profile">
             <span className="user_profile">👤 Username</span>
-            <span className="auth_links">Login / Logout</span>
+            <span className="auth_links">Login</span>
+            <span className="auth_links">Logout</span>
           </div>
+
         </div>
 
         <div className="characters_showcase">
-          <h2 style={{marginBottom: '20px'}}> For You</h2>
+          <div className="for_you">
+            <h2> Recommended</h2>
+          </div>
           <div className="character_card">
             <div className="avatar">🤖</div>
             <div className="description">
