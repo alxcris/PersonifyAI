@@ -1,3 +1,5 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@0,500;0,700;1,500&family=Inter:wght@400;500;600&family=Dancing+Script:wght@600;700&display=swap');
+
 .app_page {
   display: flex;
   height: 100vh;
@@ -7,21 +9,67 @@
 }
 
 .sidebar {
-  width: 310px;
-  background-color: #131313;
+  width: 280px;
+  background-color: #151515;
   border-right: 1px solid #000000;
   display: flex;
   flex-direction: column;
-  padding: 20px;
+  padding: 24px 18px;
 }
 
-.sidebar_header {
-  margin-bottom: 20px;
+.header_history {
+  font-family: 'Caveat', cursive;
+  font-style: italic;
+  font-size: 25px;
+  text-align:center;
+  background-color: linear-gradient(90deg, #c5c5c5, #ffffff);
+  border-bottom: 1px solid #333;
+  padding-bottom: 10px;
+  margin-bottom: 10px;
+  margin-top: -10px;
 }
 
 .sidebar_list {
   flex: 1;
   overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.sidebar_list p {
+  font-family: "Pacifico", cusrive;
+  padding: 10px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  color: #aaaaaa;
+  font-size: 15px;
+  border-left: 2px solid transparent;
+  transition: all 0.2s ease;
+}
+
+.sidebar_list p:hover {
+  background-color: #222222;
+  color: #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #ffffff;
+  padding: 16px;
+}
+
+.main_logo {
+  font-family: 'Dancing Script', cursive;
+  font-style: oblique;
+  font-size: 48px;
+  font-weight: 900;
+  background: linear-gradient(90deg, #666666, #5c5a5e, #ffffff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  margin-left: -10px;
+  margin-top: 20px;
+}
+
+.main_header {
+  margin-bottom: 20px;
 }
 
 .create_character {
@@ -33,10 +81,15 @@
   font-weight: bold;
   cursor: pointer;
   margin-top: 10px;
+  transition: background 0.2s ease-in-out;
 }
+
 .create_character:hover {
-  background-color:#555
+  background-color:#555;
+  color: #ffffff;
+  transform: scale(1.02);
 }
+
 .main_area {
   flex: 1;
   display: flex;
@@ -50,36 +103,53 @@
   justify-content: space-between;
   align-items: center;
   padding: 0 40px;
+  gap: 20px;
 }
 
 .user_profile {
+  font-family: 'Satisfy', cursive;
   display: flex;
   align-items: center;
-  gap: 20px; /* Spatiu intre Username si Login/Logout */
-  font-size: 16px;
+  gap: 20px;
+  font-size: 20px;
+  font-style: oblique;
 }
 
 .auth_links {
   color: #aaaaaa;
   cursor: pointer;
   font-size: 14px;
-  transition: color 0.2s;
+  transition: color 0.2s ease;
 }
 
 .auth_links:hover {
-  color: #ffffff; /* Se lumineaza cand pui mouse-ul pe el */
+  color: #ffffff;
 }
 
 .search_bar {
-  padding: 10px 20px;
-  border-radius: 20px;
-  border: 1px solid #555;
-  background-color: #2a2a2a;
-  color: white;
-  width: 300px; /* Am micsorat de la 900px la o dimensiune normala */
+  width: 100%;
+  padding: 12px 18px;
+  border-radius: 999px;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 14px;
+  outline: none;
+  transition: border-color 0.15s ease;
 }
 
+.search_box {
+  flex: 1;
+  max-width: 480px;
+}
 
+.for_you {
+  font-family: 'Caveat', cursive;
+  margin-top: -30px;
+  margin-bottom: 20px;
+  font-size: 20px;
+  color: #ffffff;
+  font-style: italic;
+}
 
 .characters_showcase {
   padding: 40px;
@@ -95,6 +165,8 @@
   align-items: center;
   cursor: pointer;
   transition: transform 0.2s;
+  border: 1px solid #333333;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.3);
 }
 
 .character_card:hover {
@@ -117,4 +189,12 @@
 
 .description p {
   color: #aaaaaa;
+}
+
+
+.avatar_img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
 }
