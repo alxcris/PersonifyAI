@@ -46,3 +46,9 @@ def chatbot_endpoint(request: chat_request):
     database.save_message(request.conversation_id, "model", chatbot_answer)
     
     return {"response": chatbot_answer}
+
+# FastAPI route for characters
+@app.get("/api/characters")
+def get_characters():
+
+    return database.character_list()
