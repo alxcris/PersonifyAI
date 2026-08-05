@@ -97,3 +97,20 @@ def message_history(conversation_id):
         past_messages.append(message_packet)    # We save the state of the message in the history.
     return past_messages
 
+# Function for loging in
+def find_email(email):
+    user = users.emai.find_one({"email": email})
+    if user:
+        user["_id"] = str(user(user["_id"]))
+    return user
+
+def add_user_password(username, email, hash_password, pfp):
+    new_user = {
+        "username": username,
+        "email": email,
+        "password": hash_password,
+        "profile_image": pfp,
+    }
+
+    result = users.insert_one(new_user)
+    return str(result.inserted_id)
