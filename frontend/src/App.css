@@ -198,3 +198,16 @@
   border-radius: 50%;
   object-fit: cover;
 }
+
+.login_page {
+  min-height: 100vh;
+  min-width: 100vw;
+  display: flex;
+  background: url(./assets/backgroundlogin.jpg) no-repeat;
+  background-size: cover;
+}
+
+.login_body {
+  align: center;
+  display: flex;
+}
