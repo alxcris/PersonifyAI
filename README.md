@@ -40,6 +40,6 @@ Currently, the project is under active development. The Backend and Database arc
 - [x] Design Database Schema (MongoDB)
 - [x] Implement AI Integration (Google GenAI)
 - [x] Build Backend API Routes (FastAPI)
-- [ ] Initialize React + Vite Frontend
+- [x] Initialize React + Vite Frontend
 - [ ] Build Chat UI Components & Connect to API
 - [ ] Implement User Login / Registration System
