@@ -1,8 +1,9 @@
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Depends, Header
 from fastapi.middleware.cors import CORSMiddleware
-from pydantic import BaseModel
+from pydantic import BaseModel, EmailStr
 import database
 import chatbot
+import authentification
 
 # Initialising the server
 app = FastAPI()
@@ -23,7 +24,14 @@ class chat_request(BaseModel):
     character_description: str
 
 
-# TODO: class Login_Request(BaseModel)
+class Register(BaseModel):
+    username: str
+    email: EmailStr
+    password: str
+
+class Login(BaseModel):
+    email: EmailStr
+    password: str
 
 
 # FastAPI route for messages.
@@ -50,5 +58,41 @@ def chatbot_endpoint(request: chat_request):
 # FastAPI route for characters
 @app.get("/api/characters")
 def get_characters():
-
     return database.character_list()
+
+
+@app.post("/api/register")
+def register(request: Register):
+    exists = database.find_user_by_email(request.email)
+    if exists:
+        raise HTTPException(status_code=400, detail="User with this email already exists")
+
+    hashed = authentification.hash_password(request.password)
+    user_id = database.add_user_password(request.username, request.email, hashed)
+    token = authentification.create_access_token({"sub": user_id})
+
+    return {"token": token, "username": request.username}
+
+@app.post("/api/login")
+def login(request: Login):
+    user = database.find_email(request.email)
+    if not user or not authentification.verify_password(request.password, user["password"]):
+        raise HTTPException(status_code=401, detail="Wrong Email or Password")
+
+    token = authentification.create_access_token({"sub": user["_id"]})
+    return {"token": token, "username": user["username"]}
+
+def get_current_user(auth: str = Header(None)):
+    if not auth or not auth.startwith("Bearer "):
+        raise HTTPException(status_code=401, detail="Not authentificated")
+
+    token = auth.split(" ")[1]
+    payload = authentification.decode_access_token(token)
+    if not payload:
+        raise HTTPException(status_code=401, detail="Invalid Token")
+    return payload["sub"]
+
+@app.get("/api/me")
+def loggedin(user_id: Depends(get_current_user)):
+    return {"user_id": user_id}
+
