@@ -1,6 +1,6 @@
-# PersonifyAI ChatBot
+# AI ChatBot
 
-PersonifyAI is a Full-Stack web application that allows users to create, customize, and interact with chatbots based on any real person, movie character, historical figure, or fictional character. 
+A Full-Stack web application that allows users to create, customize, and interact with chatbots based on any real person, movie character, historical figure, or fictional character. 
 
 This project was born out of a dual curiosity: diving deep into the world of **AI/ML development** and experiencing the experience of **Full-Stack Software Engineering**. It serves as a bridge between AI development and the web architecture.
 
